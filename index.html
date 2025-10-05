@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+    (function(){
+        emailjs.init("6xpOWXBdBjA5SoLwH"); // Replace with your EmailJS Public Key
+    })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkBoard - Modern Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2A9D8F;
+            --secondary: #264653;
+            --accent: #E76F51;
+            --background: #F8F9FA;
+            --text: #2D2D2D;
+            --white: #FFFFFF;
+            --light-gray: #E9ECEF;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --glass-bg: rgba(255,255,255,0.25);
+            --glass-border: rgba(255,255,255,0.18);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--background) 0%, #E3F2FD 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #238A7A;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: #D55A3A;
+        }
+
+        /* Home Page */
+        .home-page {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #6C757D;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .auth-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #6C757D;
+            margin-bottom: 2rem;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 0.25rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .role-btn.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.1);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+
+        .forgot-password a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #6C757D;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard.active {
+            display: flex !important;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 0 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .user-info {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 2rem;
+            text-align: center;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .user-role {
+            font-size: 0.875rem;
+            color: #6C757D;
+            text-transform: capitalize;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: linear-gradient(90deg, var(--primary), transparent);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+
+        .sidebar-nav .icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+        }
+
+        .top-navbar {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 25px;
+            background: var(--background);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-bell,
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .notification-bell:hover,
+        .profile-icon:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--secondary);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .stats-card {
+            text-align: center;
+        }
+
+        .stats-number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: #6C757D;
+            font-weight: 500;
+        }
+
+        .notification-item {
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            background: var(--background);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .notification-item:hover {
+            background: #E8F5E8;
+        }
+
+        .notification-item.unread {
+            background: #FFF3E0;
+            border-left-color: var(--accent);
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .notification-time {
+            font-size: 0.875rem;
+            color: #6C757D;
+        }
+
+        .notification-content {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .message-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .message-item:hover {
+            background: var(--background);
+        }
+
+        .message-item.unread {
+            background: #FFF3E0;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--secondary);
+        }
+
+        .message-preview {
+            color: #6C757D;
+            font-size: 0.875rem;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .mark-read-btn {
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .mark-read-btn:hover {
+            background: #238A7A;
+        }
+
+        .mark-read-btn:disabled {
+            background: var(--light-gray);
+            cursor: not-allowed;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-card {
+            background: linear-gradient(135deg, var(--primary), #238A7A);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .analytics-number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .analytics-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6C757D;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .top-navbar {
+                padding: 1rem;
+            }
+
+            .search-bar {
+                margin: 0 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-card {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .admin-actions {
+                flex-direction: column;
+            }
+
+            .role-selector {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="showHome()">TalkBoard</div>
+                <div class="nav-buttons" id="headerButtons">
+                    <button class="btn btn-secondary" onclick="showSignIn()">Sign In</button>
+                    <button class="btn btn-primary" onclick="showSignUp()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="homePage" class="home-page">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to TalkBoard</h1>
+                <p class="hero-subtitle">Faculty-to-Student Announcement System with Read Confirmations.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSignUp()">Get Started</button>
+                    <button class="btn btn-secondary" onclick="showSignIn()">Sign In</button>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍🎓</div>
+                        <h3 class="feature-title">Student Portal</h3>
+                        <p>Access messages, notifications, and manage your profile with automatic parent notifications.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👩‍🏫</div>
+                        <h3 class="feature-title">Faculty Dashboard</h3>
+                        <p>Create and manage course content, send messages, and track student engagement.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h3 class="feature-title">Admin Control</h3>
+                        <p>Complete system management with analytics, user control, and content oversight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Page -->
+    <div id="signInPage" class="auth-container hidden">
+        <div class="auth-card">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to your account</p>
+            
+            <form id="signInForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required placeholder="Enter your password">
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="openForgotPasswordModal()">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="showSignUp()">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signUpPage" class="auth-container hidden">
+        <div class="auth-card">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join our learning community</p>
+            
+            <div class="role-selector">
+                <button type="button" class="role-btn active" onclick="selectRole('student')">Student</button>
+                <button type="button" class="role-btn" onclick="selectRole('faculty')">Faculty</button>
+                <button type="button" class="role-btn" onclick="selectRole('admin')">Admin</button>
+            </div>
+            
+            <form id="signUpForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required placeholder="Create a password">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" required placeholder="Confirm your password">
+                </div>
+                
+                <div class="form-group" id="parentEmailGroup">
+                    <label class="form-label">Parent's Email *</label>
+                    <input type="email" class="form-input" required placeholder="Enter parent's email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" required pattern="[0-9]{10}" placeholder="Enter 10-digit phone number">
+                </div>
+
+
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="showSignIn()">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">TalkBoard</div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-name" id="userName">John Doe</div>
+                <div class="user-role" id="userRole">Student</div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-nav">
+                    <li><a href="#" class="active" onclick="showDashboardSection('dashboard')"><span class="icon">📊</span>Dashboard</a></li>
+                    <li><a href="#" onclick="showDashboardSection('messages')"><span class="icon">💬</span>Messages</a></li>
+                    <li><a href="#" onclick="showDashboardSection('notices')"><span class="icon">📢</span>Notices</a></li>
+                    <li><a href="#" onclick="showDashboardSection('profile')"><span class="icon">👤</span>Profile</a></li>
+                    <li><a href="#" onclick="showDashboardSection('settings')"><span class="icon">⚙️</span>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <div class="navbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="navbar-actions">
+                    <div class="notification-bell" onclick="showDashboardSection('notices')">
+                        🔔
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </div>
+                    <div class="profile-icon" onclick="showDashboardSection('profile')">👤</div>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Dashboard Overview -->
+                <div id="dashboardSection">
+                    <h1 class="page-title">Dashboard Overview</h1>
+                    
+                    <!-- Analytics for Admin/Faculty -->
+                    <div class="analytics-grid" id="analyticsGrid">
+                        <div class="analytics-card">
+                            <div class="analytics-number" id="sentMessages">24</div>
+                            <div class="analytics-label">Messages Sent</div>
+                        </div>
+                        <div class="analytics-card">
+                            <div class="analytics-number" id="deliveredMessages">22</div>
+                            <div class="analytics-label">Delivered</div>
+                        </div>
+                        <div class="analytics-card">
+                            <div class="analytics-number" id="pendingMessages">2</div>
+                            <div class="analytics-label">Pending</div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="dashboard-grid">
+                        <div class="card stats-card">
+                            <div class="stats-number" id="totalMessages">12</div>
+                            <div class="stats-label">Total Messages</div>
+                        </div>
+                        <div class="card stats-card">
+                            <div class="stats-number" id="unreadMessages">3</div>
+                            <div class="stats-label">Unread Messages</div>
+                        </div>
+                        <div class="card stats-card">
+                            <div class="stats-number" id="recentNotices">5</div>
+                            <div class="stats-label">Recent Notices</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Recent Activity -->
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Activity</h3>
+                            </div>
+                            <div id="recentActivity">
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">Welcome to TalkBoard!</div>
+                                        <div class="notification-time">2 hours ago</div>
+                                    </div>
+                                    <div class="notification-content">Your account has been successfully created.</div>
+                                </div>
+                                <div class="notification-item unread">
+                                    <div class="notification-header">
+                                        <div class="notification-title">New Assignment Posted</div>
+                                        <div class="notification-time">1 hour ago</div>
+                                    </div>
+                                    <div class="notification-content">Mathematics Assignment #3 is now available.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Quick Actions</h3>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="showDashboardSection('messages')">View Messages</button>
+                                <button class="btn btn-secondary" onclick="showDashboardSection('profile')">Edit Profile</button>
+                                <button class="btn btn-accent" id="quickCreateBtn" onclick="openCreateModal()">Create Notice</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messagesSection" class="hidden">
+                    <h1 class="page-title">Messages</h1>
+                    
+                    <div class="admin-actions" id="messageActions">
+                        <button class="btn btn-primary" onclick="openCreateModal('message')">Create Message</button>
+                        <button class="btn btn-secondary" onclick="refreshMessages()">Refresh</button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Message Center</h3>
+                        </div>
+                        <div id="messagesList">
+                            <div class="message-item unread" data-message-id="1">
+                                <div class="message-content">
+                                    <div class="message-title">Important: Exam Schedule</div>
+                                    <div class="message-preview">Final exams will be held next week. Please check your schedule...</div>
+                                </div>
+                                <div class="message-actions">
+                                    <button class="mark-read-btn" onclick="markAsRead(1)">Mark as Read</button>
+                                </div>
+                            </div>
+                            <div class="message-item unread" data-message-id="2">
+                                <div class="message-content">
+                                    <div class="message-title">Library Hours Update</div>
+                                    <div class="message-preview">New library hours effective immediately. Open 24/7 during finals...</div>
+                                </div>
+                                <div class="message-actions">
+                                    <button class="mark-read-btn" onclick="markAsRead(2)">Mark as Read</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notices Section -->
+                <div id="noticesSection" class="hidden">
+                    <h1 class="page-title">Notices & Notifications</h1>
+                    
+                    <div class="admin-actions" id="noticeActions">
+                        <button class="btn btn-primary" onclick="openCreateModal('notice')">Create Notice</button>
+                        <button class="btn btn-secondary" onclick="markAllAsRead()">Mark All as Read</button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">All Notifications</h3>
+                        </div>
+                        <div id="allNotifications">
+                            <div class="notification-item unread">
+                                <div class="notification-header">
+                                    <div class="notification-title">System Maintenance Scheduled</div>
+                                    <div class="notification-time">3 hours ago</div>
+                                </div>
+                                <div class="notification-content">The system will be under maintenance on Sunday from 2 AM to 4 AM.</div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-header">
+                                    <div class="notification-title">Welcome to TalkBoard!</div>
+                                    <div class="notification-time">1 week ago</div>
+                                </div>
+                                <div class="notification-content">Thank you for joining our learning management system.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profileSection" class="hidden">
+                    <h1 class="page-title">Profile Settings</h1>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Personal Information</h3>
+                        </div>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" id="profileName" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="profileEmail" value="john.doe@example.com">
+                            </div>
+                            <div class="form-group" id="profileParentEmail">
+                                <label class="form-label">Parent's Email</label>
+                                <input type="email" class="form-input" id="parentEmail" value="parent@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" id="profilePhone" value="+1 (555) 123-4567">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settingsSection" class="hidden">
+                    <h1 class="page-title">Settings</h1>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Notification Preferences</h3>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" checked> Email Notifications
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" checked> SMS Notifications
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;" id="parentNotificationSetting">
+                                    <input type="checkbox" checked> Parent Email Forwarding
+                                </label>
+                                <button class="btn btn-primary">Save Preferences</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Account Security</h3>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <button class="btn btn-secondary" onclick="openChangePasswordModal()">Change Password</button>
+                                <button class="btn btn-secondary" onclick="openTwoFactorModal()">Two-Factor Authentication</button>
+                                <button class="btn btn-accent" onclick="downloadUserData()">Download Data</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Modal -->
+    <div id="createModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Create Message</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="createForm">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="createTitle" required placeholder="Enter title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-textarea" id="createContent" required placeholder="Enter content"></textarea>
+                </div>
+                <div class="form-group" id="recipientGroup">
+                    <label class="form-label">Recipients</label>
+                    <select class="form-input" id="createRecipients">
+                        <option value="all">All Students</option>
+                        <option value="faculty">All Faculty</option>
+                        <option value="specific">Specific Users</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h2 class="modal-title">Change Password</h2>
+        <button class="close-btn" onclick="closeChangePasswordModal()">&times;</button>
+        </div>
+        <form id="changePasswordForm">
+        <div class="form-group">
+            <label class="form-label">Current Password</label>
+            <input type="password" class="form-input" id="currentPassword" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-input" id="newPassword" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" class="form-input" id="confirmNewPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Password</button>
+        </form>
+    </div>
+    </div>
+
+    <!-- Two-Factor Authentication Modal -->
+    <div id="twoFactorModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h2 class="modal-title">Enable Two-Factor Authentication</h2>
+        <button class="close-btn" onclick="closeTwoFactorModal()">&times;</button>
+        </div>
+        <p>A verification code will be sent to your registered email.</p>
+        <form id="twoFactorForm">
+        <div class="form-group">
+            <label class="form-label">Enter OTP</label>
+            <input type="text" class="form-input" id="otpInput" required placeholder="Enter 6-digit code">
+        </div>
+        <button type="submit" class="btn btn-primary">Verify & Enable</button>
+        </form>
+    </div>
+    </div>
+
+    <!-- === Forgot Password Modal === -->
+    <div id="forgotPasswordModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h2 class="modal-title">Reset Password</h2>
+        <button class="close-btn" onclick="closeForgotPasswordModal()">&times;</button>
+        </div>
+
+        <!-- Step 1: Enter email -->
+        <form id="forgotEmailForm">
+        <div class="form-group">
+            <label class="form-label">Enter your registered email</label>
+            <input type="email" class="form-input" id="fpEmail" required placeholder="you@example.com">
+        </div>
+        <div style="display:flex; gap:1rem; justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeForgotPasswordModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send OTP</button>
+        </div>
+        </form>
+
+        <!-- Step 2: Verify OTP -->
+        <form id="verifyOtpForm" class="hidden">
+        <div class="form-group">
+            <label class="form-label">Enter the 6-digit code sent to your email</label>
+            <input type="text" class="form-input" id="fpOtp" maxlength="6" required placeholder="123456">
+        </div>
+        <div style="display:flex; gap:1rem; justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeForgotPasswordModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Verify OTP</button>
+        </div>
+        </form>
+
+        <!-- Step 3: Reset Password -->
+        <form id="resetPasswordForm" class="hidden">
+        <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-input" id="fpNewPassword" required placeholder="New password">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" class="form-input" id="fpConfirmPassword" required placeholder="Confirm password">
+        </div>
+        <div style="display:flex; gap:1rem; justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeForgotPasswordModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Set New Password</button>
+        </div>
+        </form>
+
+    </div>
+    </div>
+
+
+<script>
+    // -- Simple localStorage-based user store helpers --
+    function getUsers() {
+        try {
+            return JSON.parse(localStorage.getItem('educonnect_users') || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem('educonnect_users', JSON.stringify(users));
+    }
+
+    function normalizeEmail(email) {
+        return (email || '').trim().toLowerCase();
+    }
+
+    // -- App state --
+    let currentUser = null;
+    let currentRole = 'student';
+    let unreadMessages = new Set([1, 2]);
+    let messageTimers = new Map();
+    let currentCreateType = 'message';
+
+    function loadProfileDetails() {
+    if (!currentUser) return;
+
+    document.getElementById('profileName').value = currentUser.name || '';
+    document.getElementById('profileEmail').value = currentUser.email || '';
+    if (document.getElementById('parentEmail')) {
+        document.getElementById('parentEmail').value = currentUser.parentEmail || '';
+    }
+    if (document.getElementById('profilePhone')) {
+        document.getElementById('profilePhone').value = currentUser.phone || '';
+    }
+}
+
+
+
+
+    // Navigation & UI helpers (unchanged behaviour)
+    function showHome() {
+        document.getElementById('homePage').classList.remove('hidden');
+        document.getElementById('signInPage').classList.add('hidden');
+        document.getElementById('signUpPage').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('active');
+    }
+
+    function showSignIn() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('signInPage').classList.remove('hidden');
+        document.getElementById('signUpPage').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('active');
+    }
+
+    function showSignUp() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('signInPage').classList.add('hidden');
+        document.getElementById('signUpPage').classList.remove('hidden');
+        document.getElementById('dashboard').classList.remove('active');
+    }
+
+    function showDashboard() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('signInPage').classList.add('hidden');
+        document.getElementById('signUpPage').classList.add('hidden');
+
+        const dashboard = document.getElementById('dashboard');
+        dashboard.classList.remove('hidden');
+        dashboard.classList.add('active');
+
+        document.getElementById('headerButtons').innerHTML = '<button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>';
+
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userRole').textContent = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
+
+        updateRoleBasedUI();
+        loadProfileDetails();
+
+
+        // Initialize timers only when dashboard shown
+        initializeMessageTimers();
+
+        showDashboardSection('dashboard');
+    }
+
+    function logout() {
+        currentUser = null;
+        currentRole = 'student';
+        document.getElementById('headerButtons').innerHTML = `
+            <button class="btn btn-secondary" onclick="showSignIn()">Sign In</button>
+            <button class="btn btn-primary" onclick="showSignUp()">Sign Up</button>
+        `;
+
+        const dashboard = document.getElementById('dashboard');
+        dashboard.classList.remove('active');
+        dashboard.classList.add('hidden');
+
+        messageTimers.forEach(timer => clearTimeout(timer));
+        messageTimers.clear();
+
+        showHome();
+    }
+
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    // Role Selection
+    function selectRole(role) {
+        currentRole = role;
+
+        document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+        // event may be undefined if called programmatically
+        if (typeof event !== 'undefined' && event.target) {
+            event.target.classList.add('active');
+        } else {
+            document.querySelector(`.role-btn[onclick="selectRole('${role}')"]`)?.classList.add('active');
+        }
+
+        const parentEmailGroup = document.getElementById('parentEmailGroup');
+        if (role === 'student') {
+            parentEmailGroup.classList.remove('hidden');
+            parentEmailGroup.querySelector('input').required = true;
+        } else {
+            parentEmailGroup.classList.add('hidden');
+            parentEmailGroup.querySelector('input').required = false;
+        }
+    }
+
+    // Dashboard Sections and role-based UI (kept same)
+    function showDashboardSection(section) {
+        document.querySelectorAll('#dashboardSection, #messagesSection, #noticesSection, #profileSection, #settingsSection').forEach(el => {
+            el.classList.add('hidden');
+        });
+
+        document.getElementById(section + 'Section').classList.remove('hidden');
+
+        document.querySelectorAll('.sidebar-nav a').forEach(link => link.classList.remove('active'));
+
+        const navItems = document.querySelectorAll('.sidebar-nav a');
+        navItems.forEach(item => {
+            if (item.textContent.toLowerCase().includes(section)) {
+                item.classList.add('active');
+            }
+        });
+    }
+
+    function updateRoleBasedUI() {
+        const isAdmin = currentRole === 'admin';
+        const isFaculty = currentRole === 'faculty';
+        const isStudent = currentRole === 'student';
+
+        document.querySelectorAll('.admin-actions').forEach(el => {
+            el.classList.toggle('hidden', isStudent);
+        });
+
+        document.getElementById('analyticsGrid').classList.toggle('hidden', isStudent);
+
+        document.getElementById('profileParentEmail').classList.toggle('hidden', !isStudent);
+        document.getElementById('parentNotificationSetting').classList.toggle('hidden', !isStudent);
+
+        const quickBtn = document.getElementById('quickCreateBtn');
+        if (isStudent) {
+            quickBtn.textContent = 'View Messages';
+            quickBtn.onclick = () => showDashboardSection('messages');
+        } else {
+            quickBtn.textContent = 'Create Notice';
+            quickBtn.onclick = () => openCreateModal('notice');
+        }
+    }
+
+    // Message functions (kept mostly the same)
+    function markAsRead(messageId) {
+        const messageItem = document.querySelector(`[data-message-id="${messageId}"]`);
+        if (!messageItem) return;
+        const button = messageItem.querySelector('.mark-read-btn');
+
+        if (button) {
+            button.textContent = 'Read';
+            button.disabled = true;
+        }
+        messageItem.classList.remove('unread');
+
+        unreadMessages.delete(messageId);
+        updateStats();
+
+        if (messageTimers.has(messageId)) {
+            clearTimeout(messageTimers.get(messageId));
+            messageTimers.delete(messageId);
+        }
+    }
+
+    function markAllAsRead() {
+        document.querySelectorAll('.notification-item.unread').forEach(item => {
+            item.classList.remove('unread');
+        });
+
+        document.querySelectorAll('.message-item.unread').forEach(item => {
+            item.classList.remove('unread');
+            const button = item.querySelector('.mark-read-btn');
+            if (button) {
+                button.textContent = 'Read';
+                button.disabled = true;
+            }
+        });
+
+        unreadMessages.clear();
+        updateStats();
+    }
+
+    function refreshMessages() {
+        alert('Messages refreshed successfully!');
+    }
+
+    function startParentEmailTimer(messageId) {
+        if (currentRole === 'student') {
+            const timer = setTimeout(() => {
+                if (unreadMessages.has(messageId)) {
+                    alert('📧 Message automatically forwarded to parent email due to no response within 5 minutes');
+                    console.log(`Message ${messageId} forwarded to parent email: ${currentUser.parentEmail}`);
+                }
+            }, 300000); // 5 minutes
+            messageTimers.set(messageId, timer);
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('unreadMessages').textContent = unreadMessages.size;
+        document.getElementById('totalMessages').textContent = document.querySelectorAll('.message-item').length;
+        document.getElementById('notificationBadge').textContent = unreadMessages.size;
+
+        if (unreadMessages.size === 0) {
+            document.getElementById('notificationBadge').style.display = 'none';
+        } else {
+            document.getElementById('notificationBadge').style.display = 'flex';
+        }
+    }
+
+    // Modal helpers
+    function openCreateModal(type = 'message') {
+        currentCreateType = type;
+        document.getElementById('modalTitle').textContent = `Create ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+        document.getElementById('recipientGroup').classList.toggle('hidden', type === 'notice');
+        document.getElementById('createModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('createModal').classList.add('hidden');
+        document.getElementById('createForm').reset();
+    }
+
+    // -- NEW: Authentication using localStorage --
+
+    // Sign In: check email exists and password matches
+    document.getElementById('signInForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const emailInput = this.querySelector('input[type="email"]').value;
+        const passwordInput = this.querySelector('input[type="password"]').value;
+
+        const email = normalizeEmail(emailInput);
+        const users = getUsers();
+
+        if (!email || !(email in users)) {
+            alert('Does not exist or incorrect email');
+            return;
+        }
+
+        const user = users[email];
+        if (user.password !== passwordInput) {
+            alert('Incorrect password');
+            return;
+        }
+
+        // Successful sign-in: set app state from stored user
+        currentRole = user.role || 'student';
+        currentUser = {
+            email: user.email,
+            name: user.name,
+            parentEmail: user.parentEmail || ''
+        };
+
+        showDashboard();
+    });
+
+    // Sign Up: create user and persist in localStorage
+    document.getElementById('signUpForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const password = this.querySelector('input[type="password"]').value;
+        const confirmPassword = this.querySelectorAll('input[type="password"]')[1].value;
+        const phone = this.querySelector('input[type="tel"]').value.trim();
+
+
+        if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+        }
+
+        const name = this.querySelector('input[type="text"]').value.trim();
+        const rawEmail = this.querySelector('input[type="email"]').value;
+        const email = normalizeEmail(rawEmail);
+        const parentEmail = currentRole === 'student' ? this.querySelector('#parentEmailGroup input').value : null;
+
+        if (!email) {
+            alert('Please enter a valid email');
+            return;
+        }
+
+        const users = getUsers();
+        if (users[email]) {
+            alert('An account with this email already exists. Please sign in.');
+            return;
+        }
+
+        // Save user
+        users[email] = {
+            name: name || email.split('@')[0],
+            email: email,
+            phone: phone,   // <-- new
+            password: password,
+            role: currentRole,
+            parentEmail: parentEmail || ''
+        };
+        saveUsers(users);
+
+        currentUser = {
+            email: email,
+            name: name || email.split('@')[0],
+            phone: phone,   // <-- new
+            role: currentRole,
+            parentEmail: parentEmail || ''
+        };
+
+
+        alert('Account created successfully!');
+        showDashboard();
+    });
+
+    // Update profile: persist changes to localStorage
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!currentUser) {
+            alert('No user signed in.');
+            return;
+        }
+
+        const newPhone = document.getElementById('profilePhone').value.trim();
+
+        if (users[currentUser.email]) {
+            users[currentUser.email].phone = newPhone;
+        }
+
+        currentUser.phone = newPhone;
+
+        const newEmailRaw = document.getElementById('profileEmail').value;
+        const newEmail = normalizeEmail(newEmailRaw);
+        const newParent = document.getElementById('parentEmail') ? document.getElementById('parentEmail').value : '';
+
+        // Update in localStorage users store (handle email change)
+        const users = getUsers();
+        // remove old email key if email changed
+        if (newEmail !== currentUser.email) {
+            // Prevent collision with existing account
+            if (users[newEmail]) {
+                alert('That email is already registered. Choose a different email.');
+                return;
+            }
+            // move data to new key
+            const userData = users[currentUser.email];
+            delete users[currentUser.email];
+            userData.email = newEmail;
+            userData.name = newName;
+            if (newParent) userData.parentEmail = newParent;
+            users[newEmail] = userData;
+            currentUser.email = newEmail;
+        } else {
+            // just update fields
+            if (users[currentUser.email]) {
+                users[currentUser.email].name = newName;
+                if (newParent) users[currentUser.email].parentEmail = newParent;
+            }
+        }
+
+        saveUsers(users);
+
+        currentUser.name = newName;
+        if (newParent) currentUser.parentEmail = newParent;
+        document.getElementById('userName').textContent = currentUser.name;
+
+        alert('Profile updated successfully!');
+    });
+
+    // Create form submit
+    document.getElementById('createForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const title = document.getElementById('createTitle').value;
+        const content = document.getElementById('createContent').value;
+        const recipients = document.getElementById('createRecipients').value;
+
+        if (currentCreateType === 'message') {
+            addMessage(title, content, recipients);
+        } else {
+            addNotification(title, content);
+        }
+
+        closeModal();
+    });
+
+function addMessage(title, content, recipients = 'all') {
+    const messageId = Date.now();
+    const messagesList = document.getElementById('messagesList');
+
+    const messageHTML = `
+        <div class="message-item unread" data-message-id="${messageId}">
+            <div class="message-content">
+                <div class="message-title">${title}</div>
+                <div class="message-preview">${content}</div>
+            </div>
+            <div class="message-actions">
+                <button class="mark-read-btn" onclick="markAsRead(${messageId})">Mark as Read</button>
+            </div>
+        </div>
+    `;
+    messagesList.insertAdjacentHTML('afterbegin', messageHTML);
+
+    // --- NEW: Send email to students + parents ---
+    if (currentRole === 'faculty' || currentRole === 'admin') {
+        const users = getUsers(); // load all users from localStorage
+        Object.values(users).forEach(user => {
+            if (user.role === 'student') {
+                // Send to student email
+                sendEmail(user.email, title, content);
+                // Also send to parent email if available
+                if (user.parentEmail) {
+                    sendEmail(user.parentEmail, title, content);
+                }
+            }
+        });
+    }
+
+    // Students still get auto-forwarding if unread
+    if (currentRole === 'student') {
+        unreadMessages.add(messageId);
+        startParentEmailTimer(messageId);
+    }
+
+    updateStats();
+    alert(`Message "${title}" created successfully & emailed to students/parents!`);
+}
+
+
+
+    function addNotification(title, content) {
+        const notificationHTML = `
+            <div class="notification-item unread">
+                <div class="notification-header">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-time">Just now</div>
+                </div>
+                <div class="notification-content">${content}</div>
+            </div>
+        `;
+
+        document.getElementById('recentActivity').insertAdjacentHTML('afterbegin', notificationHTML);
+        document.getElementById('allNotifications').insertAdjacentHTML('afterbegin', notificationHTML);
+
+        alert(`Notice "${title}" created successfully!`);
+    }
+
+    // Initialize unread message timers for students
+    function initializeMessageTimers() {
+        if (currentRole === 'student') {
+            unreadMessages.forEach(messageId => {
+                startParentEmailTimer(messageId);
+            });
+        }
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('createModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Start page
+    showHome();
+    updateStats();
+
+    function sendEmail(toEmail, subject, message) {
+    emailjs.send("service_g6li3gd", "template_pcv0dx9", {
+        to_email: toEmail,
+        subject: subject,
+        message: message
+    }).then(
+        response => console.log("✅ Email sent to " + toEmail, response),
+        error => console.error("❌ FAILED to send email", error)
+    );
+}
+
+// === Change Password ===
+function openChangePasswordModal() {
+  document.getElementById('changePasswordModal').classList.remove('hidden');
+}
+function closeChangePasswordModal() {
+  document.getElementById('changePasswordModal').classList.add('hidden');
+}
+document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const current = document.getElementById('currentPassword').value;
+  const newPass = document.getElementById('newPassword').value;
+  const confirmPass = document.getElementById('confirmNewPassword').value;
+
+  const users = getUsers();
+  if (!currentUser || !users[currentUser.email]) return alert("No user logged in.");
+  if (users[currentUser.email].password !== current) return alert("❌ Current password is incorrect.");
+  if (newPass !== confirmPass) return alert("❌ New passwords do not match.");
+
+  users[currentUser.email].password = newPass;
+  saveUsers(users);
+  alert("✅ Password updated successfully!");
+  closeChangePasswordModal();
+});
+
+// === Two-Factor Authentication ===
+let generatedOTP = null;
+
+function openTwoFactorModal() {
+  if (!currentUser) return alert("No user logged in.");
+  generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+  sendEmail(currentUser.email, "Your OTP Code", `Your verification code is: ${generatedOTP}`);
+  alert("📧 OTP sent to your email.");
+  document.getElementById('twoFactorModal').classList.remove('hidden');
+}
+
+function closeTwoFactorModal() {
+  document.getElementById('twoFactorModal').classList.add('hidden');
+}
+
+document.getElementById('twoFactorForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const otp = document.getElementById('otpInput').value.trim();
+  if (otp === generatedOTP) {
+    const users = getUsers();
+    users[currentUser.email].twoFactorEnabled = true;
+    saveUsers(users);
+    alert("✅ Two-Factor Authentication enabled!");
+    closeTwoFactorModal();
+  } else {
+    alert("❌ Invalid OTP. Try again.");
+  }
+});
+
+// === Download Data ===
+function downloadUserData() {
+  if (!currentUser) return alert("No user logged in.");
+  const users = getUsers();
+  const data = users[currentUser.email] || {};
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "my_account_data.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+// === Forgot password logic ===
+let fpCurrentEmail = null;
+
+// Open / close
+function openForgotPasswordModal() {
+  // reset forms
+  document.getElementById('forgotEmailForm').classList.remove('hidden');
+  document.getElementById('verifyOtpForm').classList.add('hidden');
+  document.getElementById('resetPasswordForm').classList.add('hidden');
+  document.getElementById('forgotEmailForm').reset();
+  document.getElementById('verifyOtpForm').reset?.();
+  document.getElementById('resetPasswordForm').reset?.();
+  document.getElementById('forgotPasswordModal').classList.remove('hidden');
+}
+
+function closeForgotPasswordModal() {
+  document.getElementById('forgotPasswordModal').classList.add('hidden');
+  fpCurrentEmail = null;
+}
+
+// Helper: store/reset tokens in localStorage under key 'educonnect_password_resets'
+function saveResetToken(email, token, expiresAt) {
+  const data = JSON.parse(localStorage.getItem('educonnect_password_resets') || '{}');
+  data[email] = { token, expiresAt };
+  localStorage.setItem('educonnect_password_resets', JSON.stringify(data));
+}
+function getResetToken(email) {
+  const data = JSON.parse(localStorage.getItem('educonnect_password_resets') || '{}');
+  return data[email] || null;
+}
+function clearResetToken(email) {
+  const data = JSON.parse(localStorage.getItem('educonnect_password_resets') || '{}');
+  delete data[email];
+  localStorage.setItem('educonnect_password_resets', JSON.stringify(data));
+}
+
+// Send OTP flow
+document.getElementById('forgotEmailForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const rawEmail = document.getElementById('fpEmail').value || '';
+  const email = normalizeEmail(rawEmail);
+
+  if (!email) return alert('Please enter a valid email.');
+
+  const users = getUsers();
+  if (!users[email]) return alert('No account found for that email.');
+
+  // generate 6-digit OTP
+  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
+
+  saveResetToken(email, otp, expiresAt);
+
+  // send email (re-using your sendEmail helper)
+  try {
+    sendEmail(email, 'Password Reset Code', `Your password reset code is: ${otp}\nThis code expires in 10 minutes.`);
+    alert('✅ An email with the reset code has been sent. Check your inbox.');
+  } catch (err) {
+    console.error(err);
+    alert('Failed to send email. Check your emailjs configuration.');
+    return;
+  }
+
+  // move to OTP verification step
+  fpCurrentEmail = email;
+  document.getElementById('forgotEmailForm').classList.add('hidden');
+  document.getElementById('verifyOtpForm').classList.remove('hidden');
+});
+
+// Verify OTP
+document.getElementById('verifyOtpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const entered = (document.getElementById('fpOtp').value || '').trim();
+  if (!fpCurrentEmail) return alert('No email in progress. Start again.');
+
+  const tokenData = getResetToken(fpCurrentEmail);
+  if (!tokenData) return alert('No reset request found. Please request a new code.');
+
+  if (Date.now() > tokenData.expiresAt) {
+    clearResetToken(fpCurrentEmail);
+    alert('The code has expired. Please request a new one.');
+    closeForgotPasswordModal();
+    return;
+  }
+
+  if (entered !== tokenData.token) {
+    return alert('Incorrect code. Check your email and try again.');
+  }
+
+  // success → show reset password form
+  document.getElementById('verifyOtpForm').classList.add('hidden');
+  document.getElementById('resetPasswordForm').classList.remove('hidden');
+});
+
+// Reset password
+document.getElementById('resetPasswordForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const p1 = document.getElementById('fpNewPassword').value;
+  const p2 = document.getElementById('fpConfirmPassword').value;
+
+  if (!fpCurrentEmail) return alert('No reset in progress.');
+
+  if (!p1 || !p2) return alert('Enter the new password in both fields.');
+  if (p1 !== p2) return alert('Passwords do not match.');
+
+  const users = getUsers();
+
+  if (!users[fpCurrentEmail]) {
+    alert('User not found. Aborting.');
+    clearResetToken(fpCurrentEmail);
+    closeForgotPasswordModal();
+    return;
+  }
+
+  users[fpCurrentEmail].password = p1;
+  saveUsers(users);
+  clearResetToken(fpCurrentEmail);
+
+  alert('✅ Password changed successfully! You can now sign in with your new password.');
+  closeForgotPasswordModal();
+});
+
+
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988ae60a93a185b4',t:'MTc1OTQ3ODM1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
